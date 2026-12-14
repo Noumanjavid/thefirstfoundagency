@@ -251,21 +251,15 @@
     document.documentElement.classList.toggle("tab-hidden", document.hidden);
   });
 
-  /* Sticky Facebook + WhatsApp CTA dismiss (per session) */
+  /* Sticky Facebook + WhatsApp CTA dismiss (this page view only;
+     returns on refresh so the CTA is always findable) */
   var stickyCta = document.querySelector(".sticky-cta");
   if (stickyCta) {
-    var stickyDismissed = false;
-    try {
-      stickyDismissed = sessionStorage.getItem("ffa-sticky-cta-dismissed") === "1";
-    } catch (e) {}
-    if (stickyDismissed) {
-      document.documentElement.classList.add("sticky-cta-dismissed");
-    }
+    try { sessionStorage.removeItem("ffa-sticky-cta-dismissed"); } catch (e) {}
     var stickyClose = stickyCta.querySelector(".sticky-cta-close");
     if (stickyClose) {
       stickyClose.addEventListener("click", function () {
         document.documentElement.classList.add("sticky-cta-dismissed");
-        try { sessionStorage.setItem("ffa-sticky-cta-dismissed", "1"); } catch (e) {}
       });
     }
   }
