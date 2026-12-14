@@ -657,3 +657,23 @@ body{transition:background-color .35s ease,color .35s ease}
 [data-theme="dark"] .footer-brand .logo{color:#F5EFE0}
 [data-theme="dark"] .footer-contact a{color:#F5EFE0}
 [data-theme="dark"] .footer-bottom h4{color:#F5EFE0}
+
+/* ---------- Blog ---------- */
+.post-card{display:flex;flex-direction:column}
+.post-card .tags{margin-bottom:.9rem}
+.post-card h3{margin-bottom:.65rem}
+.post-card h3 a:hover{color:var(--emerald-deep)}
+.post-card-meta{margin-top:auto;padding-top:1.1rem;font-size:.88rem;font-weight:700;color:var(--muted)}
+.post-card .card-link{margin-top:.7rem}
+.post-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .8rem;
+  margin-top:1.9rem;font-size:.95rem;font-weight:700;color:var(--muted);
+}
+.post-author{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink-soft)}
+.post-author img{width:2.25rem;height:2.25rem;border-radius:50%;object-fit:cover;box-shadow:0 6px 16px -6px rgba(1,17,48,.5)}
+.post-author strong{color:var(--ink)}
+.post-meta-sep{opacity:.5}
+.prose ol{margin:1.2rem 0 1.2rem 1.3rem;display:grid;gap:.7rem;color:var(--ink-soft)}
+.prose ol li{padding-left:.3rem}
+.prose ol li::marker{color:var(--emerald-deep);font-weight:800}
+[data-theme="dark"] .post-author img{box-shadow:0 0 0 1px rgba(245,185,33,.35),0 6px 16px -6px rgba(245,185,33,.45)}
