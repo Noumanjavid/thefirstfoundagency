@@ -4,6 +4,36 @@
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Dark mode toggle (initial theme set by inline head script) */
+  var themeToggle = document.querySelector(".theme-toggle");
+  function syncToggle() {
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed",
+        document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false");
+    }
+  }
+  syncToggle();
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ffa-theme", next); } catch (e) {}
+      syncToggle();
+    });
+  }
+  /* Follow system changes only while the user has no saved preference */
+  var schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  if (schemeQuery.addEventListener) {
+    schemeQuery.addEventListener("change", function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem("ffa-theme"); } catch (err) {}
+      if (saved !== "dark" && saved !== "light") {
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+        syncToggle();
+      }
+    });
+  }
+
   /* Sticky header shadow */
   var header = document.querySelector(".site-header");
   function onScroll() {
