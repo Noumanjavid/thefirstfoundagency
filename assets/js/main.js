@@ -251,16 +251,6 @@
     document.documentElement.classList.toggle("tab-hidden", document.hidden);
   });
 
-  /* Sticky Facebook + WhatsApp CTA dismiss (this page view only;
-     returns on refresh so the CTA is always findable) */
-  var stickyCta = document.querySelector(".sticky-cta");
-  if (stickyCta) {
-    try { sessionStorage.removeItem("ffa-sticky-cta-dismissed"); } catch (e) {}
-    var stickyClose = stickyCta.querySelector(".sticky-cta-close");
-    if (stickyClose) {
-      stickyClose.addEventListener("click", function () {
-        document.documentElement.classList.add("sticky-cta-dismissed");
-      });
-    }
-  }
+  /* Clear the retired sticky-bar dismiss flag from older visits */
+  try { sessionStorage.removeItem("ffa-sticky-cta-dismissed"); } catch (e) {}
 })();
