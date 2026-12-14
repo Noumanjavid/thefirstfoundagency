@@ -73,8 +73,8 @@ strong{color:var(--ink);font-weight:800}
   display:inline-flex;align-items:center;gap:.55rem;
   font-family:var(--font-body);font-weight:800;font-size:1rem;line-height:1;
   padding:1rem 1.7rem;border-radius:999px;border:2px solid transparent;
-  cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
-  will-change:transform;white-space:nowrap;
+  cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+  white-space:nowrap;
 }
 .btn svg{width:1.05rem;height:1.05rem;flex:none;transition:transform .25s ease}
 .btn:hover svg.arr{transform:translateX(3px)}
@@ -99,8 +99,7 @@ strong{color:var(--ink);font-weight:800}
 /* ---------- Header ---------- */
 .site-header{
   position:sticky;top:0;z-index:200;
-  background:rgba(250,247,240,.86);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(250,247,240,.96);
   border-bottom:1px solid transparent;
   transition:box-shadow .3s ease,border-color .3s ease,background .3s ease;
 }
@@ -175,7 +174,7 @@ strong{color:var(--ink);font-weight:800}
     radial-gradient(900px 600px at 50% 115%,rgba(14,159,110,.12),transparent 65%);
 }
 .hero::after{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:4rem;align-items:center}
@@ -185,7 +184,7 @@ strong{color:var(--ink);font-weight:800}
 .hero-proof{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.3rem;font-size:.94rem;font-weight:700;color:var(--ink-soft)}
 .hero-proof li{display:flex;align-items:center;gap:.5rem}
 .hero-proof svg{width:1.05rem;height:1.05rem;color:var(--emerald)}
-.orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
 .orb-1{width:340px;height:340px;right:-90px;top:8%;background:radial-gradient(circle at 35% 35%,rgba(16,185,129,.35),rgba(16,185,129,0) 68%)}
 .orb-2{width:240px;height:240px;left:-70px;bottom:4%;background:radial-gradient(circle at 35% 35%,rgba(233,162,59,.32),rgba(233,162,59,0) 68%)}
 
@@ -239,9 +238,9 @@ strong{color:var(--ink);font-weight:800}
 .mp-note{margin-top:.9rem;font-size:.8rem;color:var(--muted);text-align:center}
 .chip-float{
   position:absolute;z-index:2;display:flex;align-items:center;gap:.55rem;
-  background:rgba(255,253,248,.94);border:1px solid var(--line-soft);border-radius:999px;
+  background:rgba(255,253,248,.97);border:1px solid var(--line-soft);border-radius:999px;
   padding:.6rem 1.05rem;font-weight:800;font-size:.88rem;color:var(--ink);
-  box-shadow:var(--shadow-md);backdrop-filter:blur(6px);
+  box-shadow:var(--shadow-md);
 }
 .chip-float svg{width:1.05rem;height:1.05rem;color:var(--emerald)}
 .chip-float .gold{color:var(--gold)}
@@ -251,7 +250,7 @@ strong{color:var(--ink);font-weight:800}
 
 /* ---------- Marquee ---------- */
 .marquee-band{border-block:1px solid var(--line-soft);background:var(--cream-2);padding:1.25rem 0;overflow:hidden}
-.marquee{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.marquee{display:flex;width:max-content;animation:marquee 34s linear infinite;will-change:transform}
 .marquee-band:hover .marquee{animation-play-state:paused}
 .marquee-track{display:flex;align-items:center;gap:2.6rem;padding-right:2.6rem}
 .marquee-track span{font-family:var(--font-display);font-size:1.18rem;font-weight:560;color:var(--ink-soft);white-space:nowrap}
@@ -601,7 +600,7 @@ body{transition:background-color .35s ease,color .35s ease}
 [data-theme="dark"] .btn-ghost:hover{background:rgba(245,239,224,.05)}
 [data-theme="dark"] .btn-light{background:var(--emerald);color:#0A1633}
 [data-theme="dark"] .btn-light:hover{background:var(--emerald-bright)}
-[data-theme="dark"] .site-header{background:rgba(10,22,51,.86)}
+[data-theme="dark"] .site-header{background:rgba(10,22,51,.96)}
 [data-theme="dark"] .site-header.scrolled{box-shadow:0 10px 34px -18px rgba(0,0,0,.7)}
 [data-theme="dark"] .mobile-nav{background:rgba(10,22,51,.97)}
 [data-theme="dark"] .logo-mark{box-shadow:0 0 0 1px rgba(245,185,33,.35),0 8px 20px -8px rgba(245,185,33,.45)}
@@ -612,7 +611,7 @@ body{transition:background-color .35s ease,color .35s ease}
     radial-gradient(640px 520px at -12% 30%,rgba(46,84,180,.28),transparent 60%),
     radial-gradient(900px 600px at 50% 115%,rgba(245,185,33,.10),transparent 65%);
 }
-[data-theme="dark"] .hero::after{mix-blend-mode:screen;opacity:.35}
+[data-theme="dark"] .hero::after{opacity:.25}
 [data-theme="dark"] .orb-1{background:radial-gradient(circle at 35% 35%,rgba(245,185,33,.30),rgba(245,185,33,0) 68%)}
 [data-theme="dark"] .orb-2{background:radial-gradient(circle at 35% 35%,rgba(46,84,180,.4),rgba(46,84,180,0) 68%)}
 [data-theme="dark"] .mp-map{
@@ -630,7 +629,7 @@ body{transition:background-color .35s ease,color .35s ease}
 [data-theme="dark"] .mp-listing.top .mp-rank{color:#0A1633}
 [data-theme="dark"] .mp-actions span{background:var(--cream-2)}
 [data-theme="dark"] .mp-listing.top .mp-actions span:first-child{color:#0A1633}
-[data-theme="dark"] .chip-float{background:rgba(16,30,66,.94)}
+[data-theme="dark"] .chip-float{background:rgba(16,30,66,.97)}
 [data-theme="dark"] .band-sage{background:linear-gradient(180deg,var(--sage),#12234A)}
 [data-theme="dark"] .band-dark{background:linear-gradient(160deg,#0E1C40,#08122B 60%);color:#F5EFE0}
 [data-theme="dark"] .band-dark h2,[data-theme="dark"] .band-dark h3{color:#F5EFE0}
@@ -677,3 +676,55 @@ body{transition:background-color .35s ease,color .35s ease}
 .prose ol li{padding-left:.3rem}
 .prose ol li::marker{color:var(--emerald-deep);font-weight:800}
 [data-theme="dark"] .post-author img{box-shadow:0 0 0 1px rgba(245,185,33,.35),0 6px 16px -6px rgba(245,185,33,.45)}
+
+
+/* ============================================================
+   Performance pass: vanilla reveals, chip bob, animation pausing.
+   Reveal hidden states only apply when JS adds .reveal-ready,
+   so content stays visible without JS / with reduced motion.
+   ============================================================ */
+.reveal-ready [data-hero],
+.reveal-ready [data-reveal]{
+  opacity:0;
+  transform:translate3d(0,30px,0);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--reveal-delay,0s);
+}
+.reveal-ready [data-hero].is-visible,
+.reveal-ready [data-reveal].is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal-ready [data-hero],
+  .reveal-ready [data-reveal]{opacity:1;transform:none;transition:none}
+}
+
+/* Floating chips bob (CSS replacement for the GSAP yoyo tweens) */
+@keyframes chip-bob{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(0,-9px,0)}
+}
+.chip-float{animation:chip-bob 2.2s ease-in-out infinite alternate;will-change:transform}
+.chip-2{animation-duration:2.65s;animation-delay:.35s}
+.chip-3{animation-duration:3.1s;animation-delay:.7s}
+@media (prefers-reduced-motion:reduce){
+  .chip-float{animation:none}
+}
+
+/* Pause continuous animations off-screen / in a hidden tab */
+.anim-paused .marquee,
+.anim-paused .chip-float,
+.tab-hidden .marquee,
+.tab-hidden .chip-float{animation-play-state:paused}
+
+/* Promote only while interacting, not permanently */
+.btn:hover{will-change:transform}
+.mappack{will-change:transform}
+
+/* After entrance finishes, restore snappy hover transitions (no reveal delay) */
+.reveal-ready [data-hero].reveal-done,
+.reveal-ready [data-reveal].reveal-done{transition:none}
+.reveal-ready .card.reveal-done{
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease;
+}
