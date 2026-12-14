@@ -34,13 +34,20 @@
     });
   }
 
-  /* Sticky header shadow */
+  /* Sticky header shadow (rAF-throttled) */
   var header = document.querySelector(".site-header");
-  function onScroll() {
+  var headerTicking = false;
+  function syncHeader() {
+    headerTicking = false;
     if (header) header.classList.toggle("scrolled", window.scrollY > 8);
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("scroll", function () {
+    if (!headerTicking) {
+      headerTicking = true;
+      window.requestAnimationFrame(syncHeader);
+    }
+  }, { passive: true });
+  syncHeader();
 
   /* Mobile menu */
   var toggle = document.querySelector(".menu-toggle");
@@ -93,79 +100,154 @@
     });
   });
 
-  /* Card spotlight follows the cursor */
-  if (window.matchMedia("(pointer: fine)").matches) {
+  /* Pointer effects: fine pointers only, geometry cached on enter,
+     updates batched through requestAnimationFrame (transform/vars only). */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".card").forEach(function (card) {
+      var rect = null, ticking = false, lastX = 0, lastY = 0;
+      card.addEventListener("pointerenter", function () {
+        rect = card.getBoundingClientRect();
+      }, { passive: true });
       card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-        card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-      });
+        if (!rect) rect = card.getBoundingClientRect();
+        lastX = e.clientX; lastY = e.clientY;
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            card.style.setProperty("--mx", ((lastX - rect.left) / rect.width) * 100 + "%");
+            card.style.setProperty("--my", ((lastY - rect.top) / rect.height) * 100 + "%");
+          });
+        }
+      }, { passive: true });
+      card.addEventListener("pointerleave", function () { rect = null; }, { passive: true });
     });
 
     /* Magnetic buttons */
-    if (!reduceMotion) {
-      document.querySelectorAll(".btn").forEach(function (el) {
-        el.addEventListener("pointermove", function (e) {
-          var r = el.getBoundingClientRect();
-          var x = e.clientX - r.left - r.width / 2;
-          var y = e.clientY - r.top - r.height / 2;
-          el.style.transform = "translate(" + x * 0.14 + "px," + y * 0.22 + "px)";
-        });
-        el.addEventListener("pointerleave", function () {
-          el.style.transform = "";
-        });
-      });
-    }
-  }
-
-  /* GSAP scroll animations */
-  if (!reduceMotion && window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    /* Hero entrance */
-    var heroBits = document.querySelectorAll("[data-hero]");
-    if (heroBits.length) {
-      gsap.from(heroBits, {
-        y: 34, opacity: 0, duration: 1, ease: "power3.out",
-        stagger: 0.12, delay: 0.1, clearProps: "transform"
-      });
-    }
-
-    /* Scroll reveals, batched with stagger */
-    ScrollTrigger.batch("[data-reveal]", {
-      start: "top 88%",
-      once: true,
-      onEnter: function (batch) {
-        gsap.fromTo(batch,
-          { y: 36, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.1, overwrite: true, clearProps: "transform" });
-      }
-    });
-    /* Safety: anything already in view on load still animates in */
-    document.querySelectorAll("[data-reveal]").forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92 && !gsap.isTweening(el)) {
-        gsap.fromTo(el, { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.85, ease: "power3.out", clearProps: "transform" });
-      }
-    });
-
-    /* Gentle parallax */
-    document.querySelectorAll("[data-parallax]").forEach(function (el) {
-      var depth = parseFloat(el.getAttribute("data-parallax")) || 30;
-      gsap.to(el, {
-        y: -depth, ease: "none",
-        scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 1.2 }
-      });
-    });
-
-    /* Floating chips bob */
-    document.querySelectorAll(".chip-float").forEach(function (chip, i) {
-      gsap.to(chip, {
-        y: -9, duration: 2.2 + i * 0.45, ease: "sine.inOut",
-        yoyo: true, repeat: -1, delay: i * 0.35
-      });
+    document.querySelectorAll(".btn").forEach(function (el) {
+      var rect = null, ticking = false, lastX = 0, lastY = 0;
+      el.addEventListener("pointerenter", function () {
+        rect = el.getBoundingClientRect();
+      }, { passive: true });
+      el.addEventListener("pointermove", function (e) {
+        if (!rect) rect = el.getBoundingClientRect();
+        lastX = e.clientX; lastY = e.clientY;
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            var x = lastX - rect.left - rect.width / 2;
+            var y = lastY - rect.top - rect.height / 2;
+            el.style.transform = "translate3d(" + x * 0.14 + "px," + y * 0.22 + "px,0)";
+          });
+        }
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () {
+        rect = null;
+        el.style.transform = "";
+      }, { passive: true });
     });
   }
+
+  /* Scroll reveals + hero entrance (vanilla replacement for GSAP).
+     Initial hidden state is applied by JS only, so content is
+     visible if this script never runs. */
+  var heroBits = document.querySelectorAll("[data-hero]");
+  var revealBits = document.querySelectorAll("[data-reveal]");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("reveal-ready");
+    heroBits.forEach(function (el, i) {
+      el.style.setProperty("--reveal-delay", (0.1 + i * 0.12) + "s");
+    });
+    function finishReveal(el, delaySeconds) {
+      window.setTimeout(function () {
+        el.classList.add("reveal-done");
+        el.style.removeProperty("--reveal-delay");
+      }, (delaySeconds + 0.9) * 1000);
+    }
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        heroBits.forEach(function (el, i) {
+          el.classList.add("is-visible");
+          finishReveal(el, 0.1 + i * 0.12);
+        });
+      });
+    });
+    var revealObserver = new IntersectionObserver(function (entries) {
+      var entering = entries.filter(function (entry) { return entry.isIntersecting; });
+      entering.forEach(function (entry, i) {
+        var delay = Math.min(i, 6) * 0.09;
+        entry.target.style.setProperty("--reveal-delay", delay + "s");
+        entry.target.classList.add("is-visible");
+        finishReveal(entry.target, delay);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.01 });
+    revealBits.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* Gentle parallax (transform-only, rAF-throttled, cached geometry) */
+  var parallaxBits = document.querySelectorAll("[data-parallax]");
+  if (!reduceMotion && parallaxBits.length) {
+    var layers = [];
+    parallaxBits.forEach(function (el) {
+      layers.push({
+        el: el,
+        depth: parseFloat(el.getAttribute("data-parallax")) || 30,
+        section: el.closest("section") || el,
+        top: 0, height: 1
+      });
+    });
+    function measureParallax() {
+      var scrollY = window.scrollY;
+      layers.forEach(function (layer) {
+        var r = layer.section.getBoundingClientRect();
+        layer.top = r.top + scrollY;
+        layer.height = r.height || 1;
+      });
+    }
+    var parallaxTicking = false;
+    function updateParallax() {
+      parallaxTicking = false;
+      var viewportH = window.innerHeight;
+      var scrollY = window.scrollY;
+      layers.forEach(function (layer) {
+        var progress = (scrollY + viewportH - layer.top) / (viewportH + layer.height);
+        if (progress < 0 || progress > 1) return;
+        var y = -layer.depth * progress;
+        layer.el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+      });
+    }
+    function queueParallax() {
+      if (!parallaxTicking) {
+        parallaxTicking = true;
+        window.requestAnimationFrame(updateParallax);
+      }
+    }
+    measureParallax();
+    updateParallax();
+    window.addEventListener("scroll", queueParallax, { passive: true });
+    window.addEventListener("resize", function () {
+      measureParallax();
+      queueParallax();
+    }, { passive: true });
+    window.addEventListener("load", function () {
+      measureParallax();
+      queueParallax();
+    });
+  }
+
+  /* Pause continuous CSS animations when off-screen or tab hidden */
+  var animatedZones = document.querySelectorAll(".marquee-band, .mappack-wrap");
+  if ("IntersectionObserver" in window && animatedZones.length) {
+    var zoneObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("anim-paused", !entry.isIntersecting);
+      });
+    }, { rootMargin: "80px 0px" });
+    animatedZones.forEach(function (zone) { zoneObserver.observe(zone); });
+  }
+  document.addEventListener("visibilitychange", function () {
+    document.documentElement.classList.toggle("tab-hidden", document.hidden);
+  });
 })();
