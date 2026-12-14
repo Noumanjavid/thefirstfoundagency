@@ -251,6 +251,164 @@
     document.documentElement.classList.toggle("tab-hidden", document.hidden);
   });
 
+
+  /* Analytics-ready events: harmless until GA4/GTM is installed.
+     Pushes to window.dataLayer for form, WhatsApp, and audit CTA actions. */
+  window.dataLayer = window.dataLayer || [];
+  function trackEvent(eventName, details) {
+    var payload = { event: eventName, page_path: window.location.pathname };
+    if (details) {
+      Object.keys(details).forEach(function (key) { payload[key] = details[key]; });
+    }
+    window.dataLayer.push(payload);
+  }
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("https://wa.me/923427308233") === 0) {
+      trackEvent("whatsapp_click", { link_text: (link.textContent || "").trim().slice(0, 80) });
+    }
+    if (link.hasAttribute("data-audit-cta") || href.indexOf("#free-audit") !== -1) {
+      trackEvent("audit_cta_click", { link_text: (link.textContent || "").trim().slice(0, 80) });
+    }
+  });
+
+  /* Hide the sticky mobile audit button while a form is on screen */
+  var auditForms = document.querySelectorAll("[data-audit-form]");
+  if ("IntersectionObserver" in window && auditForms.length) {
+    var visibleForms = 0;
+    var formObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.dataset.inView = entry.isIntersecting ? "1" : "";
+      });
+      visibleForms = document.querySelectorAll("[data-audit-form][data-in-view='1']").length;
+      document.body.classList.toggle("audit-form-visible", visibleForms > 0);
+    }, { rootMargin: "0px", threshold: 0.01 });
+    auditForms.forEach(function (form) { formObserver.observe(form); });
+  }
+
+  /* Free audit form: validation, honeypot + time-trap, Web3Forms submit.
+     OWNER: set the real Web3Forms access_key in the form markup.
+     Until then, submission shows a WhatsApp/email fallback, never a dead end. */
+  auditForms.forEach(function (form) {
+    var startedAt = Date.now();
+    var startedField = form.querySelector("[name='form_started_at']");
+    var pageField = form.querySelector("[name='page_url']");
+    var status = form.querySelector(".form-status");
+    var submit = form.querySelector(".audit-submit");
+    if (startedField) startedField.value = String(startedAt);
+    if (pageField) pageField.value = window.location.href;
+
+    function field(name) { return form.querySelector("[name='" + name + "']"); }
+    function setError(input, message) {
+      var error = document.getElementById(input.id + "-error");
+      if (message) {
+        input.setAttribute("aria-invalid", "true");
+        if (error) { error.textContent = message; error.hidden = false; }
+      } else {
+        input.removeAttribute("aria-invalid");
+        if (error) { error.textContent = ""; error.hidden = true; }
+      }
+      return !message;
+    }
+    function showStatus(type, html) {
+      if (!status) return;
+      status.className = "form-status form-status-" + type;
+      status.innerHTML = html;
+      status.hidden = false;
+    }
+    function hideStatus() { if (status) { status.hidden = true; status.innerHTML = ""; } }
+    function validWebsite(value) {
+      if (!value) return true;
+      if (/\s/.test(value)) return false;
+      try {
+        var url = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
+        return url.hostname.indexOf(".") !== -1;
+      } catch (e) { return false; }
+    }
+    function validContact(value) {
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return true;
+      var digits = value.replace(/\D/g, "");
+      return /^[+()\-.\s\d]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+    }
+    function validate() {
+      var checks = [
+        [field("name"), function (v) { return v.trim().length >= 2 || "Please enter your name."; }],
+        [field("business_name"), function (v) { return v.trim().length >= 2 || "Please enter your business name."; }],
+        [field("city"), function (v) { return v.trim().length >= 2 || "Please enter your city."; }],
+        [field("website"), function (v) { return validWebsite(v.trim()) || "Please enter a valid website, or leave this blank."; }],
+        [field("email_or_whatsapp"), function (v) { return validContact(v.trim()) || "Please enter a valid email address or WhatsApp number."; }]
+      ];
+      var firstInvalid = null;
+      checks.forEach(function (pair) {
+        var result = pair[1](pair[0].value);
+        var ok = setError(pair[0], result === true ? "" : result);
+        if (!ok && !firstInvalid) firstInvalid = pair[0];
+      });
+      return firstInvalid;
+    }
+    form.querySelectorAll("input").forEach(function (input) {
+      input.addEventListener("input", function () {
+        if (input.getAttribute("aria-invalid") === "true") setError(input, "");
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      hideStatus();
+      var firstInvalid = validate();
+      if (firstInvalid) {
+        showStatus("error", "Please fix the highlighted fields and try again.");
+        firstInvalid.focus();
+        return;
+      }
+      var honeypot = field("botcheck");
+      if (honeypot && honeypot.checked) {
+        showStatus("error", "We could not send that request. Please message us on <a href='https://wa.me/923427308233' target='_blank' rel='noopener'>WhatsApp</a> or email <a href='mailto:thefirstfoundagency@gmail.com'>thefirstfoundagency@gmail.com</a>.");
+        status.focus();
+        return;
+      }
+      if (Date.now() - startedAt < 2000) {
+        showStatus("error", "That was very fast — please wait a moment and press the button again.");
+        status.focus();
+        return;
+      }
+      var accessKey = (field("access_key") || {}).value || "";
+      var fallback = "We could not send the form just now. Please message us on <a href='https://wa.me/923427308233' target='_blank' rel='noopener'>WhatsApp</a> or email <a href='mailto:thefirstfoundagency@gmail.com'>thefirstfoundagency@gmail.com</a> and we will start your free audit there.";
+      if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        showStatus("error", fallback);
+        status.focus();
+        return;
+      }
+      var originalText = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      var controller = "AbortController" in window ? new AbortController() : null;
+      var timeout = controller ? window.setTimeout(function () { controller.abort(); }, 15000) : null;
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" },
+        signal: controller ? controller.signal : undefined
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || data.success !== true) throw new Error("submit failed");
+          trackEvent("audit_form_submit", { service: form.getAttribute("data-service") || "Free local SEO audit" });
+          showStatus("success", "Request received — taking you to the confirmation page…");
+          window.location.href = "/thank-you/";
+        });
+      }).catch(function () {
+        showStatus("error", fallback);
+        status.focus();
+      }).finally(function () {
+        if (timeout) window.clearTimeout(timeout);
+        submit.disabled = false;
+        submit.textContent = originalText;
+      });
+    });
+  });
+
   /* Clear the retired sticky-bar dismiss flag from older visits */
   try { sessionStorage.removeItem("ffa-sticky-cta-dismissed"); } catch (e) {}
 })();
