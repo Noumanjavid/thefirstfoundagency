@@ -487,6 +487,20 @@ a.card{display:block}
 .contact-card .big-link{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--ink);display:block;margin:.4rem 0 .6rem}
 .contact-card .big-link:hover{color:var(--emerald-deep)}
 
+/* Facebook follow card (custom, replaces the Page Plugin iframe) */
+.fb-card{width:100%;max-width:500px;margin-inline:auto;text-align:left}
+.fb-card-head{display:flex;align-items:center;gap:1.1rem}
+.fb-card-logo{
+  width:4rem;height:4rem;border-radius:50%;flex:none;display:block;overflow:hidden;
+  box-shadow:0 8px 20px -8px rgba(1,17,48,.55);
+}
+.fb-card-logo img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.fb-card-head h3{font-size:1.55rem;margin:0}
+.fb-card-handle{color:var(--muted);font-size:.95rem;font-weight:700;margin-top:.15rem}
+.fb-card > p{margin-top:1.2rem}
+.fb-card .fb-card-actions{margin-top:1.5rem}
+[data-theme="dark"] .fb-card-logo{box-shadow:0 0 0 1px rgba(245,185,33,.35),0 8px 20px -8px rgba(245,185,33,.45)}
+
 /* ---------- Footer ---------- */
 .site-footer{background:linear-gradient(170deg,var(--ink-2),var(--ink) 55%);color:rgba(250,247,240,.82);padding:4.8rem 0 0;margin-top:0}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.4rem}
