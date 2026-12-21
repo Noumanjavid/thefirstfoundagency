@@ -1,0 +1,26 @@
+# First Found Agency
+
+> First Found Agency is a local SEO agency helping small businesses across the USA and Australia get found first on Google Maps. Services: Google Business Profile optimization, Google Maps ranking, genuine customer review generation, local SEO, and website design. Free local SEO audit available on the website.
+
+## Services
+- [Local SEO](https://thefirstfoundagency.vercel.app/services/local-seo/): Local SEO services for small businesses in the USA and Australia.
+- [Google Maps Ranking](https://thefirstfoundagency.vercel.app/services/google-maps-ranking/): Ranking in the Google Map Pack for "near me" searches.
+- [Review Generation](https://thefirstfoundagency.vercel.app/services/review-generation/): Genuine customer review generation and review management.
+- [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
+
+## Blog
+- [How to Optimize Your Google Business Profile (2026 Guide)](https://thefirstfoundagency.vercel.app/blog/how-to-optimize-google-business-profile/)
+- [What Does a Digital Marketing Agency Do for Small Businesses?](https://thefirstfoundagency.vercel.app/blog/what-does-a-digital-marketing-agency-do/)
+- [How to Rank on Google Maps](https://thefirstfoundagency.vercel.app/blog/how-to-rank-on-google-maps/)
+- [Google Business Profile Optimization Checklist](https://thefirstfoundagency.vercel.app/blog/google-business-profile-optimization-checklist/)
+- [How to Get More Google Reviews](https://thefirstfoundagency.vercel.app/blog/how-to-get-more-google-reviews/)
+- [Local SEO Cost in the USA](https://thefirstfoundagency.vercel.app/blog/local-seo-cost-usa/)
+- [Local SEO for Plumbers](https://thefirstfoundagency.vercel.app/blog/local-seo-for-plumbers/)
+
+## Company
+- [About](https://thefirstfoundagency.vercel.app/about/)
+- [Portfolio](https://thefirstfoundagency.vercel.app/portfolio/)
+- [FAQ](https://thefirstfoundagency.vercel.app/faq/)
+- [Contact](https://thefirstfoundagency.vercel.app/contact/): Email thefirstfoundagency@gmail.com, WhatsApp +92 342 7308233, Google Business Profile phone +1 343-308-5940.
+- [Facebook](https://www.facebook.com/Firstfoundagency)
+- [LinkedIn](https://www.linkedin.com/company/firstfoundagency/)
