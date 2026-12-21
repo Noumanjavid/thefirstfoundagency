@@ -412,3 +412,6 @@
   /* Clear the retired sticky-bar dismiss flag from older visits */
   try { sessionStorage.removeItem("ffa-sticky-cta-dismissed"); } catch (e) {}
 })();
+
+// Fiverr gig link in footer contact (sitewide)
+(function(){var c=document.querySelector('.footer-contact');if(!c||c.querySelector('a[href*="fiverr"]'))return;var a=document.createElement('a');a.href='https://www.fiverr.com/s/mmzbyzR';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','First Found Agency gig on Fiverr');a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.5 8.5h-2.2a1.8 1.8 0 0 0-1.8 1.8v.7h3.4l-.5 2.5h-2.9v4"/><circle cx="15.8" cy="8.2" r=".6" fill="currentColor"/></svg> Hire us on Fiverr';c.appendChild(a);})();
