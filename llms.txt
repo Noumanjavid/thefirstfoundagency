@@ -8,6 +8,8 @@
 - [Review Generation](https://thefirstfoundagency.vercel.app/services/review-generation/): Genuine customer review generation and review management.
 - [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
 
+- [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $300 per month, free audit first, no lock in.
+
 ## Blog
 - [How to Optimize Your Google Business Profile (2026 Guide)](https://thefirstfoundagency.vercel.app/blog/how-to-optimize-google-business-profile/)
 - [What Does a Digital Marketing Agency Do for Small Businesses?](https://thefirstfoundagency.vercel.app/blog/what-does-a-digital-marketing-agency-do/)
