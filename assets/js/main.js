@@ -266,7 +266,7 @@
     var link = e.target.closest ? e.target.closest("a") : null;
     if (!link) return;
     var href = link.getAttribute("href") || "";
-    if (href.indexOf("https://wa.me/923427308233") === 0) {
+    if (href.indexOf("https://wa.me/13433085940") === 0) {
       trackEvent("whatsapp_click", { link_text: (link.textContent || "").trim().slice(0, 80) });
     }
     if (link.hasAttribute("data-audit-cta") || href.indexOf("#free-audit") !== -1) {
@@ -365,7 +365,7 @@
       }
       var honeypot = field("botcheck");
       if (honeypot && honeypot.checked) {
-        showStatus("error", "We could not send that request. Please message us on <a href='https://wa.me/923427308233' target='_blank' rel='noopener'>WhatsApp</a> or email <a href='mailto:thefirstfoundagency@gmail.com'>thefirstfoundagency@gmail.com</a>.");
+        showStatus("error", "We could not send that request. Please message us on <a href='https://wa.me/13433085940' target='_blank' rel='noopener'>WhatsApp</a> or email <a href='mailto:thefirstfoundagency@gmail.com'>thefirstfoundagency@gmail.com</a>.");
         status.focus();
         return;
       }
@@ -375,7 +375,7 @@
         return;
       }
       var accessKey = (field("access_key") || {}).value || "";
-      var fallback = "We could not send the form just now. Please message us on <a href='https://wa.me/923427308233' target='_blank' rel='noopener'>WhatsApp</a> or email <a href='mailto:thefirstfoundagency@gmail.com'>thefirstfoundagency@gmail.com</a> and we will start your free audit there.";
+      var fallback = "We could not send the form just now. Please message us on <a href='https://wa.me/13433085940' target='_blank' rel='noopener'>WhatsApp</a> or email <a href='mailto:thefirstfoundagency@gmail.com'>thefirstfoundagency@gmail.com</a> and we will start your free audit there.";
       if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
         showStatus("error", fallback);
         status.focus();
