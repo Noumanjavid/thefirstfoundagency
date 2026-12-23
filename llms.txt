@@ -22,6 +22,8 @@
 - [Local SEO Australia: Packages, Pricing and What Works](https://thefirstfoundagency.vercel.app/blog/local-seo-australia/)
 - [AI SEO for Local Businesses: Get Found in AI Search](https://thefirstfoundagency.vercel.app/blog/ai-seo-for-local-businesses/)
 
+- [Online Reputation Management Guide for Local Businesses](https://thefirstfoundagency.vercel.app/blog/reputation-management-for-local-businesses/)
+
 ## Company
 - [About](https://thefirstfoundagency.vercel.app/about/)
 - [Portfolio](https://thefirstfoundagency.vercel.app/portfolio/)
