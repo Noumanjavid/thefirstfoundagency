@@ -940,22 +940,25 @@ img,video,iframe,table{max-width:100%}
   .breadcrumb a{min-height:2.75rem;display:inline-flex;align-items:center}
   .card .card-link,.aside-links a{min-height:2.75rem}
   input,select,textarea{font-size:1rem;max-width:100%}
-  /* Sticky controls: audit bottom-left, Fiverr above it, socials right */
+  /* Sticky controls: audit bottom-left; right stack, bottom to top:
+     WhatsApp (48px) + 9.6px gap + Facebook (48px) + 9.6px gap + Fiverr.
+     Stack base is 14px, so Fiverr bottom = 14 + 48 + 9.6 + 48 + 9.6 = 129.2px. */
   .sticky-audit{
     left:.875rem;bottom:calc(.875rem + env(safe-area-inset-bottom));
     min-height:3rem;padding:.75rem 1.2rem;z-index:151;max-width:calc(100vw - 6.5rem);
   }
   .fiverr-sticky{
-    left:14px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;
-    width:44px!important;height:44px!important;z-index:150!important;
+    left:auto!important;right:14px!important;
+    bottom:calc(130px + env(safe-area-inset-bottom))!important;
+    width:48px!important;height:48px!important;border-radius:50%!important;z-index:150!important;
   }
-  .fiverr-sticky img{width:24px!important;height:24px!important}
+  .fiverr-sticky img{width:26px!important;height:26px!important}
   .sticky-icons{
     right:.875rem;bottom:calc(.875rem + env(safe-area-inset-bottom));gap:.6rem;z-index:150;
   }
   .sticky-icon{width:3rem;height:3rem}
   .sticky-icon svg{width:1.4rem;height:1.4rem}
-  .site-footer{padding-bottom:calc(8.5rem + env(safe-area-inset-bottom))}
+  .site-footer{padding-bottom:calc(12rem + env(safe-area-inset-bottom))}
 }
 @media (max-width:380px){
   .logo{font-size:1rem}
