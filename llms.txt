@@ -24,6 +24,7 @@
 
 - [Online Reputation Management Guide for Local Businesses](https://thefirstfoundagency.vercel.app/blog/reputation-management-for-local-businesses/)
 - [Google Business Profile Categories: How to Choose Right](https://thefirstfoundagency.vercel.app/blog/google-business-profile-categories/)
+- [Near Me Search Optimization Guide for Local Businesses](https://thefirstfoundagency.vercel.app/blog/near-me-search-optimization/)
 
 ## Company
 - [About](https://thefirstfoundagency.vercel.app/about/)
