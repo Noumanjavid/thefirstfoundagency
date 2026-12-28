@@ -26,6 +26,8 @@
 - [Google Business Profile Categories: How to Choose Right](https://thefirstfoundagency.vercel.app/blog/google-business-profile-categories/)
 - [Near Me Search Optimization Guide for Local Businesses](https://thefirstfoundagency.vercel.app/blog/near-me-search-optimization/)
 - [Local SEO for Dentists: Rank on Google Maps, Win Patients](https://thefirstfoundagency.vercel.app/blog/local-seo-for-dentists/)
+- [Local SEO for Roofers: Rank on Google Maps, Win Jobs](https://thefirstfoundagency.vercel.app/blog/local-seo-for-roofers/)
+- [Local SEO for Restaurants: Rank on Google Maps, Fill Tables](https://thefirstfoundagency.vercel.app/blog/local-seo-for-restaurants/)
 
 ## Company
 - [About](https://thefirstfoundagency.vercel.app/about/)
