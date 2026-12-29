@@ -1,11 +1,18 @@
 # First Found Agency
 
-> First Found Agency is a local SEO agency helping small businesses across the USA and Australia get found first on Google Maps. Services: Google Business Profile optimization, Google Maps ranking, genuine customer review generation, local SEO, and website design. Free local SEO audit available on the website.
+> First Found Agency is a local SEO agency helping small businesses across the USA and Australia get found first on Google Maps. Services: Google Business Profile optimization, Google Maps ranking, reputation management, local SEO, and website design. Free local SEO audit available on the website.
+
+## Main pages
+- [Home](https://thefirstfoundagency.vercel.app/)
+- [All Services](https://thefirstfoundagency.vercel.app/services/)
+- [Blog](https://thefirstfoundagency.vercel.app/blog/)
+- [Pricing](https://thefirstfoundagency.vercel.app/pricing/)
+- [Contact](https://thefirstfoundagency.vercel.app/contact/)
 
 ## Services
 - [Local SEO](https://thefirstfoundagency.vercel.app/services/local-seo/): Local SEO services for small businesses in the USA and Australia.
 - [Google Maps Ranking](https://thefirstfoundagency.vercel.app/services/google-maps-ranking/): Ranking in the Google Map Pack for "near me" searches.
-- [Review Generation](https://thefirstfoundagency.vercel.app/services/review-generation/): Genuine customer review generation and review management.
+- [Reputation Management](https://thefirstfoundagency.vercel.app/services/review-generation/): Reputation management with genuine customer reviews.
 - [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
 
 - [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $300 per month, free audit first, no lock in.
@@ -28,6 +35,7 @@
 - [Local SEO for Dentists: Rank on Google Maps, Win Patients](https://thefirstfoundagency.vercel.app/blog/local-seo-for-dentists/)
 - [Local SEO for Roofers: Rank on Google Maps, Win Jobs](https://thefirstfoundagency.vercel.app/blog/local-seo-for-roofers/)
 - [Local SEO for Restaurants: Rank on Google Maps, Fill Tables](https://thefirstfoundagency.vercel.app/blog/local-seo-for-restaurants/)
+- [Local SEO for Lawyers: Rank on Google Maps, Win Clients](https://thefirstfoundagency.vercel.app/blog/local-seo-for-lawyers/)
 
 ## Company
 - [About](https://thefirstfoundagency.vercel.app/about/)
@@ -37,6 +45,3 @@
 - [Facebook](https://www.facebook.com/Firstfoundagency)
 - [LinkedIn](https://www.linkedin.com/company/firstfoundagency/)
 - [Fiverr Gig](https://www.fiverr.com/s/mmzbyzR): Hire First Found Agency on Fiverr.
-
-## Keywords
-First Found Agency is found for: local seo, local seo services, local seo near me, local seo agency, seo near me, seo services near me, seo agency near me, digital marketing agency, digital marketing near me, marketing agency near me, internet marketing service, reputation management services, reputation management, online reputation management, reputation management company, local search engine optimization, local seo optimization, seo companies for small business, google ranking, website ranking, backlinks.
