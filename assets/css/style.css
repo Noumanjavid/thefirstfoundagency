@@ -130,11 +130,13 @@ strong{color:var(--ink);font-weight:800}
 .nav-drop > button svg{width:.85rem;height:.85rem;transition:transform .3s ease}
 .nav-drop:hover > button svg,.nav-drop.open > button svg{transform:rotate(180deg)}
 .drop-menu{
-  position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,8px);
+  position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);z-index:300;
   min-width:300px;background:var(--paper);border:1px solid var(--line-soft);
   border-radius:18px;box-shadow:var(--shadow-lg);padding:.6rem;
-  opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s;
 }
+.drop-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-drop:hover .drop-menu,.nav-drop.open .drop-menu,.nav-drop:focus-within .drop-menu{pointer-events:auto}
 .nav-drop:hover .drop-menu,.nav-drop.open .drop-menu,.nav-drop:focus-within .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .drop-menu a{display:flex;gap:.85rem;padding:.75rem .85rem;border-radius:12px;transition:background .2s ease}
 .drop-menu a:hover{background:var(--sage)}
