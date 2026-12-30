@@ -14,6 +14,8 @@
 - [Google Maps Ranking](https://thefirstfoundagency.vercel.app/services/google-maps-ranking/): Ranking in the Google Map Pack for "near me" searches.
 - [Reputation Management](https://thefirstfoundagency.vercel.app/services/review-generation/): Reputation management with genuine customer reviews.
 - [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
+- [AI Search Visibility](https://thefirstfoundagency.vercel.app/services/ai-search-visibility/): Answer-ready pages, schema and accurate details for Google AI, ChatGPT, Perplexity, Gemini and Bing. Included in $7/day, no citation guarantee.
+- [Local SEO Australia](https://thefirstfoundagency.vercel.app/local-seo-australia/): Transactional local SEO services for Australian businesses, $7/day USD, free audit first, no lock-in, no fake address.
 - [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $7 per day, free audit first, no lock in.
 
 
