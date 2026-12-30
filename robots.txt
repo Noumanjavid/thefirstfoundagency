@@ -41,4 +41,10 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 Sitemap: https://thefirstfoundagency.vercel.app/sitemap.xml

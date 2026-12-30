@@ -14,8 +14,8 @@
 - [Google Maps Ranking](https://thefirstfoundagency.vercel.app/services/google-maps-ranking/): Ranking in the Google Map Pack for "near me" searches.
 - [Reputation Management](https://thefirstfoundagency.vercel.app/services/review-generation/): Reputation management with genuine customer reviews.
 - [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
-
 - [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $300 per month, free audit first, no lock in.
+
 
 ## Blog
 - [How to Optimize Your Google Business Profile (2026 Guide)](https://thefirstfoundagency.vercel.app/blog/how-to-optimize-google-business-profile/)
@@ -41,7 +41,13 @@
 - [About](https://thefirstfoundagency.vercel.app/about/)
 - [Portfolio](https://thefirstfoundagency.vercel.app/portfolio/)
 - [FAQ](https://thefirstfoundagency.vercel.app/faq/)
-- [Contact](https://thefirstfoundagency.vercel.app/contact/): Email thefirstfoundagency@gmail.com, WhatsApp +1 343-308-5940, Google Business Profile phone +1 343-308-5940.
+- [Contact](https://thefirstfoundagency.vercel.app/contact/): Email thefirstfoundagency@gmail.com, WhatsApp +1 343-308-5940.
 - [Facebook](https://www.facebook.com/Firstfoundagency)
 - [LinkedIn](https://www.linkedin.com/company/firstfoundagency/)
 - [Fiverr Gig](https://www.fiverr.com/s/mmzbyzR): Hire First Found Agency on Fiverr.
+
+## Key facts
+- Service area: USA and Australia. No public office address.
+- Pricing: free audit first; all in one local SEO package $300 per month; website design $699 to $1,499. No lock in, no ranking guarantees.
+- Contact: thefirstfoundagency@gmail.com, WhatsApp +1 343-308-5940.
+- Updated: 2026-12-30
