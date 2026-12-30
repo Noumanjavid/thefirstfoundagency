@@ -113,7 +113,7 @@ strong{color:var(--ink);font-weight:800}
 }
 .logo-mark img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
 .logo em{font-style:italic;color:var(--emerald-deep);font-weight:540}
-.main-nav{display:flex;align-items:center;gap:2.1rem}
+.main-nav{display:flex;align-items:center;gap:1.55rem}
 .main-nav > a,.nav-drop > button{
   font-weight:700;font-size:.98rem;color:var(--ink-soft);position:relative;padding:.35rem 0;
   background:none;border:none;cursor:pointer;font-family:var(--font-body);
@@ -137,7 +137,8 @@ strong{color:var(--ink);font-weight:800}
 }
 .drop-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .nav-drop:hover .drop-menu,.nav-drop.open .drop-menu,.nav-drop:focus-within .drop-menu{pointer-events:auto}
-.nav-drop:hover .drop-menu,.nav-drop.open .drop-menu,.nav-drop:focus-within .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-drop:hover .drop-menu,.nav-drop.open .drop-menu,.nav-drop:focus-within .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.nav-drop.closed .drop-menu{opacity:0 !important;visibility:hidden !important;pointer-events:none !important;transform:translate(-50%,8px) !important}
 .drop-menu a{display:flex;gap:.85rem;padding:.75rem .85rem;border-radius:12px;transition:background .2s ease}
 .drop-menu a:hover{background:var(--sage)}
 .drop-menu .d-ico{width:2.4rem;height:2.4rem;flex:none;border-radius:10px;background:var(--sage);display:grid;place-items:center;color:var(--emerald-deep)}
@@ -145,6 +146,16 @@ strong{color:var(--ink);font-weight:800}
 .drop-menu .d-ico svg{width:1.2rem;height:1.2rem}
 .drop-menu strong{display:block;font-size:.98rem;line-height:1.3}
 .drop-menu span{display:block;font-size:.86rem;color:var(--muted);line-height:1.45}
+.drop-menu-locations{min-width:340px;max-height:min(78dvh,640px);overflow-y:auto}
+.drop-menu .drop-label{display:block;padding:.55rem .85rem .25rem;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald-deep)}
+.drop-menu a[aria-current="page"]{background:var(--sage)}
+.drop-menu a:focus-visible,.nav-drop > button:focus-visible{outline:3px solid var(--emerald);outline-offset:3px;border-radius:10px}
+@media (max-width:1120px){
+  .main-nav{gap:1rem}
+  .logo{font-size:1.16rem}
+  .header-inner{gap:1rem}
+  .header-cta{gap:.6rem}
+}
 .header-cta{display:flex;align-items:center;gap:1rem}
 .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem;color:var(--ink)}
 .menu-toggle svg{width:1.7rem;height:1.7rem}

@@ -65,20 +65,47 @@
     });
   }
 
-  /* Services dropdown (click support for touch laptops) */
-  var drop = document.querySelector(".nav-drop");
-  if (drop) {
+  /* Header dropdowns: Services + Locations (hover, click, keyboard) */
+  var drops = document.querySelectorAll(".nav-drop");
+  function closeDrops(except) {
+    drops.forEach(function (drop) {
+      if (drop !== except) {
+        drop.classList.remove("open");
+        drop.querySelector("button").setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  drops.forEach(function (drop) {
     var btn = drop.querySelector("button");
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
+      drop.classList.remove("closed");
       var open = drop.classList.toggle("open");
+      closeDrops(open ? drop : null);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    document.addEventListener("click", function () {
-      drop.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
+    drop.addEventListener("focusin", function () {
+      if (drop.classList.contains("closed")) return;
+      closeDrops(drop);
+      btn.setAttribute("aria-expanded", "true");
     });
-  }
+    drop.addEventListener("focusout", function (e) {
+      if (!drop.contains(e.relatedTarget)) {
+        drop.classList.remove("open", "closed");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    drop.addEventListener("mouseleave", function () { drop.classList.remove("closed"); });
+    drop.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        drop.classList.remove("open");
+        drop.classList.add("closed");
+        btn.setAttribute("aria-expanded", "false");
+        btn.focus();
+      }
+    });
+  });
+  document.addEventListener("click", function () { closeDrops(null); });
 
   /* FAQ accordion */
   document.querySelectorAll(".faq-item").forEach(function (item) {
