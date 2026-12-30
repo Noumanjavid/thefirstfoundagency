@@ -14,7 +14,7 @@
 - [Google Maps Ranking](https://thefirstfoundagency.vercel.app/services/google-maps-ranking/): Ranking in the Google Map Pack for "near me" searches.
 - [Reputation Management](https://thefirstfoundagency.vercel.app/services/review-generation/): Reputation management with genuine customer reviews.
 - [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
-- [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $300 per month, free audit first, no lock in.
+- [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $7 per day, free audit first, no lock in.
 
 
 ## Blog
@@ -48,6 +48,6 @@
 
 ## Key facts
 - Service area: USA and Australia. No public office address.
-- Pricing: free audit first; all in one local SEO package $300 per month; website design $699 to $1,499. No lock in, no ranking guarantees.
+- Pricing: free audit first; all in one local SEO package $7 per day; website design $699 to $1,499. No lock in, no ranking guarantees.
 - Contact: thefirstfoundagency@gmail.com, WhatsApp +1 343-308-5940.
 - Updated: 2026-12-30

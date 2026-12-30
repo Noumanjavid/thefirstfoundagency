@@ -418,3 +418,52 @@
 
 // Fiverr sticky badge bottom-left
 (function(){if(document.querySelector('.fiverr-sticky'))return;var a=document.createElement('a');a.className='fiverr-sticky';a.href='https://www.fiverr.com/s/mmzbyzR';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Hire First Found Agency on Fiverr');a.title='Hire us on Fiverr';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:999;width:52px;height:52px;border-radius:50%;background:#1dbf73;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none';a.innerHTML='<img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/fiverr.svg" style="filter:invert(1)" alt="Fiverr" width="28" height="28" loading="lazy">';document.body.appendChild(a);})();
+
+/* v14 interactive audit picker + process stepper */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll("[data-audit-tab]"));
+  if(tabs.length){
+    var wa=document.querySelector("[data-audit-wa]"),label=document.querySelector("[data-audit-label]");
+    function select(tab,focus){
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.setAttribute("aria-selected",on?"true":"false");
+        t.tabIndex=on?0:-1;
+        var panel=document.getElementById(t.getAttribute("aria-controls"));
+        if(panel)panel.hidden=!on;
+      });
+      var type=tab.getAttribute("data-audit-tab");
+      if(label)label.textContent="Free audit for "+type.toLowerCase();
+      if(wa)wa.href="https://wa.me/13433085940?text="+encodeURIComponent("Hi First Found Agency, I'd like a free local SEO audit for my "+type.toLowerCase()+" business.");
+      if(focus)tab.focus();
+    }
+    tabs.forEach(function(tab,i){
+      tab.addEventListener("click",function(){select(tab,false);});
+      tab.addEventListener("keydown",function(e){
+        var n=null;
+        if(e.key==="ArrowRight")n=tabs[(i+1)%tabs.length];
+        if(e.key==="ArrowLeft")n=tabs[(i-1+tabs.length)%tabs.length];
+        if(e.key==="Home")n=tabs[0];
+        if(e.key==="End")n=tabs[tabs.length-1];
+        if(n){e.preventDefault();select(n,true);}
+      });
+    });
+  }
+  var steps=[].slice.call(document.querySelectorAll("[data-process] .step"));
+  var bar=document.querySelector("[data-process-bar]");
+  if(steps.length){
+    function activate(i){
+      steps.forEach(function(s,j){s.classList.toggle("active",j===i);s.setAttribute("aria-current",j===i?"step":"false");});
+      if(bar)bar.style.width=((i+1)/steps.length*100)+"%";
+    }
+    steps.forEach(function(step,i){
+      step.tabIndex=0;step.setAttribute("role","button");
+      step.setAttribute("aria-label","Process step "+(i+1)+": "+(step.querySelector("h3")?step.querySelector("h3").textContent:""));
+      step.addEventListener("click",function(){activate(i);});
+      step.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(i);}});
+      step.addEventListener("mouseenter",function(){activate(i);});
+    });
+    activate(0);
+  }
+})();
+(function(){function s(){document.body.classList.toggle("at-top",window.scrollY<520);}window.addEventListener("scroll",s,{passive:true});s();})();
