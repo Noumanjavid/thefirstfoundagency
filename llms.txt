@@ -36,6 +36,7 @@
 - [Local SEO for Roofers: Rank on Google Maps, Win Jobs](https://thefirstfoundagency.vercel.app/blog/local-seo-for-roofers/)
 - [Local SEO for Restaurants: Rank on Google Maps, Fill Tables](https://thefirstfoundagency.vercel.app/blog/local-seo-for-restaurants/)
 - [Local SEO for Lawyers: Rank on Google Maps, Win Clients](https://thefirstfoundagency.vercel.app/blog/local-seo-for-lawyers/)
+- [Local SEO for HVAC Companies: Rank Maps, Win Calls](https://thefirstfoundagency.vercel.app/blog/local-seo-for-hvac-companies/)
 
 ## Company
 - [About](https://thefirstfoundagency.vercel.app/about/)
