@@ -16,6 +16,9 @@
 - [Web Design](https://thefirstfoundagency.vercel.app/services/web-design/): Websites built to turn local searches into phone calls.
 - [AI Search Visibility](https://thefirstfoundagency.vercel.app/services/ai-search-visibility/): Answer-ready pages, schema and accurate details for Google AI, ChatGPT, Perplexity, Gemini and Bing. Included in $7/day, no citation guarantee.
 - [Local SEO Australia](https://thefirstfoundagency.vercel.app/local-seo-australia/): Transactional local SEO services for Australian businesses, $7/day USD, free audit first, no lock-in, no fake address.
+- [Local SEO Sydney](https://thefirstfoundagency.vercel.app/local-seo-sydney/): Suburb-first local SEO for Sydney businesses, $7/day USD, free audit first, remote service, no fake office.
+- [Local SEO Melbourne](https://thefirstfoundagency.vercel.app/local-seo-melbourne/): Neighbourhood local SEO for Melbourne businesses, $7/day USD, free audit first, remote service, no fake office.
+- [Local SEO Brisbane](https://thefirstfoundagency.vercel.app/local-seo-brisbane/): Local SEO for Brisbane and growth corridor businesses, $7/day USD, free audit first, remote service, no fake office.
 - [Pricing](https://thefirstfoundagency.vercel.app/pricing/): One all in one local SEO package, $7 per day, free audit first, no lock in.
 
 
