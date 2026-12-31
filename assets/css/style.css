@@ -1202,3 +1202,5 @@ a{color:#065F46} .site-header a,.site-footer a{color:inherit}
 .service-strip-track i{width:.5rem;height:.5rem;border-radius:50%;background:var(--emerald-deep)}.cta-band .accent,.band-dark .accent{color:#A7F3D0!important}
 .site-header{background:#fff!important;border-bottom:1px solid var(--line-soft)}
 .logo,.logo em,.logo span{font-family:var(--font-body)!important;font-style:normal!important}
+.service-strip-track{gap:.75rem 1.25rem}
+.service-strip-track i{flex:0 0 auto;margin:0 -.5rem}
