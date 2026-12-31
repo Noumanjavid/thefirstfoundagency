@@ -316,8 +316,9 @@
   }
 
   /* Free audit form: validation, honeypot + time-trap, Web3Forms submit.
-     OWNER: set the real Web3Forms access_key in the form markup.
-     Until then, submission shows a WhatsApp/email fallback, never a dead end. */
+     JS sends JSON (Web3Forms AJAX pattern) and drops the hidden redirect
+     field, which is only for no-JS submits; a redirect in a fetch causes
+     a cross-origin redirect/CORS error even when the email delivers. */
   auditForms.forEach(function (form) {
     var startedAt = Date.now();
     var startedField = form.querySelector("[name='form_started_at']");
@@ -413,10 +414,14 @@
       submit.textContent = "Sending…";
       var controller = "AbortController" in window ? new AbortController() : null;
       var timeout = controller ? window.setTimeout(function () { controller.abort(); }, 15000) : null;
+      var payload = {};
+      new FormData(form).forEach(function (value, key) {
+        if (key !== "redirect") payload[key] = value;
+      });
       fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
-        headers: { "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
         signal: controller ? controller.signal : undefined
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (data) {
