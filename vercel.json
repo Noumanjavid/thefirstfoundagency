@@ -67,5 +67,77 @@
       ]
     }
   ],
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/local-seo-agency-australia",
+      "destination": "/local-seo-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-australia/",
+      "destination": "/local-seo-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-sydney",
+      "destination": "/local-seo-sydney/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-sydney/",
+      "destination": "/local-seo-sydney/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-melbourne",
+      "destination": "/local-seo-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-melbourne/",
+      "destination": "/local-seo-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-brisbane",
+      "destination": "/local-seo-brisbane/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-brisbane/",
+      "destination": "/local-seo-brisbane/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-houston",
+      "destination": "/local-seo-houston/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-houston/",
+      "destination": "/local-seo-houston/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-dallas",
+      "destination": "/local-seo-dallas/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-dallas/",
+      "destination": "/local-seo-dallas/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-phoenix",
+      "destination": "/local-seo-phoenix/",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-agency-phoenix/",
+      "destination": "/local-seo-phoenix/",
+      "permanent": true
+    }
+  ]
 }
